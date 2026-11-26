@@ -1,10 +1,5 @@
 /* The Grasse Fragrance Co. — small site script (no dependencies) */
 (function () {
-  // Mark local/staging so the draft note shows only on localhost.
-  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
-    document.body.classList.add('is-local');
-  }
-
   // Mobile nav toggle
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.nav');

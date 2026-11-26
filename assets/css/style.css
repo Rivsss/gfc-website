@@ -1,6 +1,6 @@
 /* ==========================================================================
    The Grasse Fragrance Co. — static draft stylesheet
-   Palette and type from "GFC Brand Profile & Guidelines" (Nov 2026).
+   Palette and type from the client brand guidelines (Nov 2026).
    Cochin -> Cormorant Garamond (web substitute). Gotham -> Montserrat.
    Edit tokens in :root to retheme the whole site.
    ========================================================================== */
@@ -349,9 +349,6 @@ p:last-child { margin-bottom: 0; }
 .footer-ep span { font-size: .78rem; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.15); padding: 1.4rem 0; font-size: .78rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem; }
 
-/* Draft note: visible only on localhost. Remove before launch. */
-.draft-note { display: none; background: #fff6d6; color: #5c4a00; font-size: .75rem; padding: .4rem var(--gutter); text-align: center; }
-body.is-local .draft-note { display: block; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
@@ -627,3 +624,9 @@ a { color: var(--lavender-dark); }
   /* Stats sit two per row here: no divider at the start of a row */
   .stats > div:nth-child(odd) { border-left: 0; }
 }
+
+/* 11. Layout support for the corrected copy */
+.timeline li > strong { display: block; }              /* step titles have no full stop, so they sit on their own line */
+.article li > strong:first-child { display: block; }   /* same for value names in blog posts */
+@media (max-width: 1024px) { .grid-4.pairs { grid-template-columns: repeat(2, 1fr); } }  /* four cards: 2 + 2, never 3 + 1 */
+@media (max-width: 560px)  { .grid-4.pairs { grid-template-columns: 1fr; } }
