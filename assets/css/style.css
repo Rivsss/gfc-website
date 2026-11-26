@@ -518,3 +518,112 @@ body { animation: pageIn .5s ease both; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
 }
+/* =========================================================
+   THE GRASSE FRAGRANCE CO. · BEIGE LOOK (whole site)
+   Paste this at the very END of assets/css/style.css.
+   Linen, Ivory and Taupe carry the backgrounds.
+   Lavender stays only as the brand accent: buttons, links, numbers.
+   Pink is replaced by Sand. The floral illustrations are hidden.
+   ========================================================= */
+:root {
+  --ink: #2E2A33;
+  --ink-soft: #5B5466;
+  --lavender-dark: #5E4A8A;   /* Deep Lavender, for small text */
+  --lavender-btn: #6E58A0;    /* readable button lavender */
+  --sand: #C39F84;
+  --line: #E4D9CE;            /* warm hairline */
+  --shadow: 0 10px 30px rgba(110, 90, 70, 0.08);
+}
+
+/* 1. Remove the floral illustrations everywhere */
+.hero-illustration, .illus { display: none !important; }
+
+/* 2. Accents: lavender for links and buttons, Sand instead of pink */
+a { color: var(--lavender-dark); }
+.eyebrow, .eyebrow.on-dark { color: var(--lavender-dark); }
+.btn-primary { background: var(--lavender-btn); border-color: var(--lavender-btn); }
+.btn-primary:hover { background: var(--lavender-dark); border-color: var(--lavender-dark); }
+.btn-outline { color: var(--lavender-dark); border-color: var(--lavender-dark); }
+.btn-outline:hover { background: var(--lavender-dark); border-color: var(--lavender-dark); color: #fff; }
+.btn:hover { box-shadow: 0 10px 22px rgba(110, 90, 70, .18); }
+
+/* 3. Top line */
+.topline { background: var(--linen); color: var(--lavender-dark); border-bottom: 1px solid var(--line); }
+.topline a { color: var(--lavender-dark); }
+
+/* 4. Home hero and inner-page banners: warm Linen wash, dark text */
+.hero, .page-hero { color: var(--ink); }
+.hero-bg::after {
+  background: linear-gradient(100deg, rgba(244,237,231,.97) 0%, rgba(244,237,231,.90) 40%,
+              rgba(244,237,231,.55) 65%, rgba(244,237,231,.10) 100%);
+}
+.page-hero .hero-bg::after {
+  background: linear-gradient(100deg, rgba(244,237,231,.97) 0%, rgba(244,237,231,.88) 55%, rgba(244,237,231,.45) 100%);
+}
+.hero h1, .page-hero h1 { color: var(--ink); }
+.hero p, .page-hero p { color: #4A4450; }
+.hero .eyebrow, .page-hero .eyebrow { color: var(--lavender-dark); }
+.breadcrumb { color: var(--ink-soft); }
+.hero .btn-light, .page-hero .btn-light,
+.bg-lavender .btn-light, .cta .btn-light { background: var(--lavender-btn); color: #fff; border-color: var(--lavender-btn); }
+.hero .btn-light:hover, .page-hero .btn-light:hover,
+.bg-lavender .btn-light:hover, .cta .btn-light:hover { background: var(--lavender-dark); border-color: var(--lavender-dark); color: #fff; }
+.hero .btn-ghost-light, .page-hero .btn-ghost-light,
+.bg-lavender .btn-ghost-light, .cta .btn-ghost-light { background: transparent; color: var(--lavender-dark); border-color: var(--lavender-dark); }
+.hero .btn-ghost-light:hover, .page-hero .btn-ghost-light:hover,
+.bg-lavender .btn-ghost-light:hover, .cta .btn-ghost-light:hover { background: var(--lavender-dark); color: #fff; }
+
+/* 5. Lavender sections become Linen */
+.bg-lavender { background: var(--linen); color: var(--ink); }
+.bg-lavender h1, .bg-lavender h2, .bg-lavender h3, .bg-lavender h4 { color: var(--ink); }
+.bg-lavender a:not(.btn) { color: var(--lavender-dark); }
+.bg-lavender .muted { color: var(--ink-soft); }
+
+/* 6. Stats band: white with warm hairlines, lavender numbers */
+.band { background: #fff; color: var(--ink); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats > div + div { border-left: 1px solid var(--line); }
+.stats .num { color: var(--lavender); }
+.stats .label { color: var(--ink-soft); }
+
+/* 7. Call-to-action bands */
+.cta { background: var(--linen); color: var(--ink); border-top: 1px solid var(--line); }
+.cta h2 { color: var(--ink); }
+.cta p { color: var(--ink-soft); }
+
+/* 8. Cards and details: Sand and Taupe instead of pink */
+.path-card { border-top-color: var(--lavender); }
+.path-card.alt { border-top-color: var(--taupe); }
+.check-list li::before { background: var(--sand); border-color: var(--sand); }
+.value .num { color: var(--sand); }
+.value:hover .num { color: var(--lavender); }
+.timeline { border-left-color: var(--taupe); }
+.article blockquote { border-left-color: var(--sand); }
+.card::before, .branch::before, .family::before { background: linear-gradient(90deg, var(--taupe), var(--sand)); }
+.card:hover, .card-img:hover, .tile:hover, .post-card:hover, .branch:hover, .family:hover {
+  box-shadow: 0 18px 40px rgba(110, 90, 70, .12); border-color: var(--line);
+}
+.path-card:hover, .img-frame:hover { box-shadow: 0 18px 44px rgba(110, 90, 70, .14); }
+.social-grid a:hover::after { background: rgba(195, 159, 132, .25); }
+.social-row a:hover { background: var(--lavender-btn); border-color: var(--lavender-btn); }
+
+/* 9. Footer: Linen, dark text, lavender logo */
+.site-footer { background: var(--linen); color: #4A4450; border-top: 1px solid var(--taupe); }
+.site-footer h4 { color: var(--lavender-dark); }
+.site-footer a { color: #4A4450; }
+.site-footer a:hover { color: var(--lavender-dark); }
+.footer-brand .descriptor { color: var(--ink); }
+.footer-ep, .footer-bottom { border-top-color: var(--line); }
+.footer-bottom { color: #7A7180; }
+.footer-ep img { background: transparent; padding: 0; }
+
+/* 10. Developer adjustments to the beige look (after the phone check) */
+@media (max-width: 860px) {
+  /* On phones the text spans the full width, so the wash covers the whole photo */
+  .hero-bg::after, .page-hero .hero-bg::after {
+    background: linear-gradient(180deg, rgba(244,237,231,.95) 0%, rgba(244,237,231,.90) 70%, rgba(244,237,231,.78) 100%);
+  }
+}
+@media (max-width: 1024px) {
+  /* Stats sit two per row here: no divider at the start of a row */
+  .stats > div:nth-child(odd) { border-left: 0; }
+}
