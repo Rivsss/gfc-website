@@ -636,9 +636,28 @@ a { color: var(--lavender-dark); }
    screens the wash clears early and the subject stays in full colour.
    Per-image focus is set inline on the <img> with --pos (wide) and --pos-m (narrow). */
 .hero .hero-bg img, .page-hero.photo-right .hero-bg img { object-position: var(--pos, center); }
+/* The Linen wash is solid up to --ws and clear from --we. In between it follows an S-curve
+   with a slow start (eleven stops), so there is no line where the photo begins to show. Set --ws / --we on the
+   <section> to move the fade for one photo.
+   On top of that sits a full Linen layer over the whole photo: --tint is its opacity
+   (0 = photo at full strength, 1 = plain Linen). */
+.hero, .page-hero.photo-right { --ws: 44%; --we: 66%; --tint: .28; }
 .hero .hero-bg::after, .page-hero.photo-right .hero-bg::after {
-  background: linear-gradient(100deg, rgba(244,237,231,.97) 0%, rgba(244,237,231,.93) 49%,
-              rgba(244,237,231,.30) 57%, rgba(244,237,231,0) 66%);
+  --d: calc(var(--we) - var(--ws));
+  background:
+    linear-gradient(rgb(244 237 231 / var(--tint)), rgb(244 237 231 / var(--tint))),
+    linear-gradient(90deg,
+    rgb(244 237 231) var(--ws),
+    rgb(244 237 231 / .998) calc(var(--ws) + var(--d) * .1),
+    rgb(244 237 231 / .979) calc(var(--ws) + var(--d) * .2),
+    rgb(244 237 231 / .926) calc(var(--ws) + var(--d) * .3),
+    rgb(244 237 231 / .830) calc(var(--ws) + var(--d) * .4),
+    rgb(244 237 231 / .692) calc(var(--ws) + var(--d) * .5),
+    rgb(244 237 231 / .522) calc(var(--ws) + var(--d) * .6),
+    rgb(244 237 231 / .339) calc(var(--ws) + var(--d) * .7),
+    rgb(244 237 231 / .170) calc(var(--ws) + var(--d) * .8),
+    rgb(244 237 231 / .047) calc(var(--ws) + var(--d) * .9),
+    rgb(244 237 231 / 0) var(--we));
 }
 .page-hero.photo-right .container > h1,
 .page-hero.photo-right .container > p { max-width: min(600px, 42vw); }
