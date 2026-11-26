@@ -651,3 +651,7 @@ a { color: var(--lavender-dark); }
   .page-hero.photo-right .container > h1,
   .page-hero.photo-right .container > p { max-width: 640px; }
 }
+
+/* 13. Branch cards carry their own map, directly under the address (client request) */
+.branch .map-embed { margin: .7rem 0 .5rem; aspect-ratio: 16 / 10; }
+.branch .meta { margin: .3rem 0 1rem; }
