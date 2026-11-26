@@ -630,3 +630,19 @@ a { color: var(--lavender-dark); }
 .article li > strong:first-child { display: block; }   /* same for value names in blog posts */
 @media (max-width: 1024px) { .grid-4.pairs { grid-template-columns: repeat(2, 1fr); } }  /* four cards: 2 + 2, never 3 + 1 */
 @media (max-width: 560px)  { .grid-4.pairs { grid-template-columns: 1fr; } }
+
+/* 12. Home hero photo (client pick, Canva "GFC Website Images" page 1, Option 1)
+   The image file already has a Linen panel on its left, so the wash can clear
+   sooner and leave the model on the right in full colour. */
+.hero .hero-bg img { object-position: center 35%; }
+.hero .hero-bg::after {
+  background: linear-gradient(100deg, rgba(244,237,231,.97) 0%, rgba(244,237,231,.92) 44%,
+              rgba(244,237,231,.40) 58%, rgba(244,237,231,0) 74%);
+}
+@media (max-width: 860px) {
+  /* Phones show a narrow slice of the photo: centre it on the model, keep the text readable */
+  .hero .hero-bg img { object-position: 72% center; }
+  .hero .hero-bg::after {
+    background: linear-gradient(180deg, rgba(244,237,231,.95) 0%, rgba(244,237,231,.90) 62%, rgba(244,237,231,.70) 100%);
+  }
+}
