@@ -743,3 +743,8 @@ a { color: var(--lavender-dark); }
 .branch-details .label { display: block; font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: #8C6D57; margin-bottom: .15rem; }  /* darker caramel: readable at this size */
 .branch-details address { font-style: normal; }
 .branch-details .map-embed { margin: .1rem 0 .9rem; }
+
+/* 18. News posts (client file "GFC Blog Posts", 2026-12-03): "Label: text" items stay inline as written;
+   a closing CTA with no heading shows its one line in the heading face */
+.article ul.terms li > strong:first-child { display: inline; }
+.cta .cta-line { font-family: var(--serif); font-size: 1.6rem; line-height: 1.35; color: var(--ink); margin: 0; }
