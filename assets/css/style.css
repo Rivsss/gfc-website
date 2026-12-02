@@ -686,3 +686,60 @@ a { color: var(--lavender-dark); }
   transition: transform .5s var(--ease);
 }
 .family.photo:hover .swatch-photo { transform: scale(1.08); }
+
+/* 15. Home stats band, final corrections (2026-11-29): bookends Exclusive · 20 · 4 · Grasse,
+   full width, word columns slightly wider, lining numerals so 20 and 4 match the words' height */
+.stats.bookends { grid-template-columns: 1.25fr 1fr 1fr 1.25fr; gap: 0; width: 100%; }
+.stats.bookends > div { padding: .4rem 1.4rem; }
+.stats.bookends .num { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; margin-bottom: .9rem; }
+.stats.bookends .label { display: block; max-width: 20em; margin: 0 auto; line-height: 1.75; }
+@media (max-width: 1024px) {
+  .stats.bookends { grid-template-columns: 1fr 1fr; row-gap: 2.2rem; }
+}
+@media (max-width: 420px) {
+  .stats.bookends > div { padding: .4rem .6rem; }
+  .stats.bookends .label { font-size: .7rem; }
+}
+
+/* 16. Footer, final corrections (2026-11-29): brand block, Explore, Company, Get in touch,
+   partnership strip between two hairlines, bottom bar */
+.site-footer .footer-grid { grid-template-columns: 1.55fr 1fr 1fr 1.3fr; gap: 2.5rem; padding-bottom: 3.2rem; }
+.footer-brand img { height: 52px; margin-bottom: 1.6rem; }
+.footer-tagline { font-family: var(--serif); font-style: italic; font-size: 1.55rem; line-height: 1.3; color: var(--lavender-dark); max-width: 12em; margin: 0 0 .9rem; }
+.footer-brand .descriptor { font-family: var(--sans); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: #7A7180; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin-bottom: .7rem; }
+.footer-contact .btn { margin-bottom: 1.1rem; }
+.site-footer .btn-primary, .site-footer .btn-primary:hover { color: var(--white); }
+.footer-contact p { margin: 0 0 .55rem; }
+.footer-social { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.footer-social span { color: var(--taupe); }
+.footer-handle { font-size: .85rem; color: #7A7180; }
+.footer-partner {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem 2.2rem;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.7rem 0;
+  font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; color: var(--lavender-dark);
+}
+.footer-partner img { height: 34px; width: auto; display: block; }
+.footer-partner .since { color: #7A7180; }
+.site-footer .footer-bottom { border-top: 0; padding: 1.5rem 0 1.8rem; }
+.site-footer .footer-bottom a { color: #7A7180; }
+.site-footer .footer-bottom a:hover { color: var(--lavender-dark); }
+@media (max-width: 1024px) {
+  .site-footer .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand, .footer-contact { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  /* Explore and Company stay side by side; the partnership strip stacks in the center */
+  .site-footer .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+  .footer-partner { flex-direction: column; text-align: center; gap: .9rem; }
+  .site-footer .footer-bottom { flex-direction: column; align-items: center; text-align: center; }
+}
+
+/* 17. Branch details: Address, Hours, Viber, Facebook, Instagram, each with a small label */
+.branch-details { margin: .2rem 0 1.2rem; }
+.branch-details .detail { margin: 0 0 .7rem; font-size: .92rem; line-height: 1.55; }
+.contact-box .social-label { margin: 1rem 0 .5rem; font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: #8C6D57; }
+.branch-details .label { display: block; font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: #8C6D57; margin-bottom: .15rem; }  /* darker caramel: readable at this size */
+.branch-details address { font-style: normal; }
+.branch-details .map-embed { margin: .1rem 0 .9rem; }
